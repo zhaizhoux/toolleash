@@ -1,0 +1,17 @@
+{
+  "allowed_roots": ["."],
+  "dry_run": false,
+  "rule_actions": {
+    "TL012": "deny"
+  },
+  "custom_rules": [
+    {
+      "id": "CUSTOM-001",
+      "category": "prod-safety",
+      "action": "deny",
+      "tools": ["bash"],
+      "regex": "(?i)kubectl\\s+.*--context=prod",
+      "reason": "Blocked direct kubectl access against production cluster"
+    }
+  ]
+}
