@@ -31,6 +31,10 @@ Coding agents in auto-approve / YOLO mode move fast — until one hallucinated c
 ## Install & 1-Command Setup
 
 ```bash
+# Homebrew (macOS / Linux — no Go toolchain required)
+brew install zhaizhoux/tap/toolleash
+
+# Or install via Go (prebuilt macOS/Linux/Windows binaries also in GitHub Releases)
 go install github.com/zhaizhoux/toolleash/cmd/toolleash@latest
 
 # Run instant 10-attack red-team demo + tamper-detection test (zero API keys)
