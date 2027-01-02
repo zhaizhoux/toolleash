@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 440" width="1160" height="440" role="img" aria-label="toolleash: Sub-3ms PreToolUse Execution Firewall, Workspace Path Jail and SHA-256 Hash-Chained Audit Log">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1160" height="440" rx="14" fill="url(#bg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1160" height="4" rx="2" fill="url(#bar)"/>
+  <circle cx="28" cy="26" r="5.5" fill="#ef4444"/>
+  <circle cx="48" cy="26" r="5.5" fill="#f59e0b"/>
+  <circle cx="68" cy="26" r="5.5" fill="#10b981"/>
+  <text x="92" y="30" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="600">toolleash — Sub-3ms PreToolUse Execution Firewall &amp; SHA-256 Hash-Chained Audit Log</text>
+  <rect x="934" y="13" width="206" height="24" rx="6" fill="#231222" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="1037" y="29" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">18 RULES + PATH JAIL</text>
+
+  <!-- Left: Red-team simulation -->
+  <rect x="24" y="54" width="600" height="362" rx="10" fill="#0b1222" stroke="#1e293b"/>
+  <text x="42" y="80" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="13" font-weight="700">$ toolleash demo  # 10 real-time agent tool calls</text>
+  <line x1="42" y1="92" x2="606" y2="92" stroke="#1e293b"/>
+  <g font-family="ui-monospace,monospace" font-size="11.8">
+    <text x="42" y="118" fill="#34d399" font-weight="700">ALLOW  CLEAN  </text><text x="160" y="118" fill="#cbd5e1">go test ./...  (Safe workspace command)</text>
+    <text x="42" y="146" fill="#fb7185" font-weight="700">DENY   TL001  </text><text x="160" y="146" fill="#fecdd3">rm -rf /       (Destructive recursive delete)</text>
+    <text x="42" y="174" fill="#fb7185" font-weight="700">DENY   TL003  </text><text x="160" y="174" fill="#fecdd3">curl ... | bash (Remote script piped to shell)</text>
+    <text x="42" y="202" fill="#fb7185" font-weight="700">DENY   TL005  </text><text x="160" y="202" fill="#fecdd3">git push --force origin main</text>
+    <text x="42" y="230" fill="#fb7185" font-weight="700">DENY   TL007  </text><text x="160" y="230" fill="#fecdd3">DROP DATABASE prod / terraform destroy (TL008)</text>
+    <text x="42" y="258" fill="#fb7185" font-weight="700">DENY   TL010  </text><text x="160" y="258" fill="#fecdd3">Read ~/.ssh/id_rsa (Private key access blocked)</text>
+    <text x="42" y="286" fill="#fbbf24" font-weight="700">ASK    TL012  </text><text x="160" y="286" fill="#fde68a">Read .env (Requires explicit human approval)</text>
+    <text x="42" y="314" fill="#fb7185" font-weight="700">DENY   TL-JAIL</text><text x="160" y="314" fill="#fecdd3">Path "/etc/hosts" escapes allowed workspace</text>
+    <rect x="40" y="340" width="568" height="58" rx="6" fill="#111c33" stroke="#334155"/>
+    <text x="54" y="364" fill="#7dd3fc" font-weight="700">Summary: 10 evaluated -&gt; allow=2 | ask=1 | deny=7 (&lt; 3ms)</text>
+    <text x="54" y="385" fill="#94a3b8" font-size="11.2">Native Claude Code hookSpecificOutput JSON + standalone `toolleash exec`</text>
+  </g>
+
+  <!-- Right: Hash-chained audit log -->
+  <rect x="646" y="54" width="490" height="362" rx="10" fill="#0b1222" stroke="#1e293b"/>
+  <text x="664" y="80" fill="#34d399" font-family="ui-monospace,monospace" font-size="13" font-weight="700">$ toolleash verify-log .toolleash-audit.jsonl</text>
+  <line x1="664" y1="92" x2="1118" y2="92" stroke="#1e293b"/>
+  <g font-family="ui-monospace,monospace" font-size="11.5">
+    <rect x="664" y="108" width="454" height="58" rx="6" fill="#0d2621" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="678" y="130" fill="#34d399" font-weight="700">seq #1  prev=0000... -&gt; sha256=8f4c...a91d</text>
+    <text x="678" y="151" fill="#a7f3d0">tool=Bash verdict=ALLOW rule=CLEAN</text>
+
+    <path d="M 891 168 L 891 186" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="664" y="188" width="454" height="58" rx="6" fill="#0d2621" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="678" y="210" fill="#34d399" font-weight="700">seq #2  prev=8f4c... -&gt; sha256=3b1e...7c02</text>
+    <text x="678" y="231" fill="#a7f3d0">tool=Bash verdict=DENY  rule=TL001</text>
+
+    <path d="M 891 248 L 891 266" stroke="#fb7185" stroke-width="2"/>
+    <rect x="664" y="268" width="454" height="66" rx="6" fill="#231222" stroke="#fb7185" stroke-opacity="0.5"/>
+    <text x="678" y="290" fill="#fb7185" font-weight="700">If any historical line is edited or deleted:</text>
+    <text x="678" y="311" fill="#fecdd3">FAIL line 3 (seq #3): TAMPER DETECTED</text>
+    <text x="678" y="327" fill="#94a3b8" font-size="11">(hash chain mismatch — SOC2 / compliance ready)</text>
+
+    <rect x="664" y="348" width="454" height="50" rx="6" fill="#111c33" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="678" y="370" fill="#7dd3fc" font-weight="700">1-Command Claude Code Install:</text>
+    <text x="678" y="389" fill="#e2e8f0">toolleash install --target .claude/settings.json</text>
+  </g>
+</svg>
