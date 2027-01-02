@@ -1,6 +1,7 @@
 # toolleash
 
 [![CI](https://github.com/zhaizhoux/toolleash/actions/workflows/ci.yml/badge.svg)](https://github.com/zhaizhoux/toolleash/actions/workflows/ci.yml)
+[![在线演练场](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%BB%83%E5%9C%BA-Live_Playground-fb7185?logo=googlechrome&logoColor=white)](https://zhaizhoux.github.io/toolleash/)
 
 [English Documentation (README.md)](README.md)
 
