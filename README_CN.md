@@ -1,5 +1,13 @@
 # toolleash
 
+[![CI](https://github.com/zhaizhoux/toolleash/actions/workflows/ci.yml/badge.svg)](https://github.com/zhaizhoux/toolleash/actions/workflows/ci.yml)
+
+[English Documentation (README.md)](README.md)
+
+<p align="center">
+  <img src="./assets/demo.svg" alt="toolleash 演示：亚 3ms PreToolUse 防火墙与 SHA-256 防篡改审计日志" width="100%"/>
+</p>
+
 **面向 Claude Code（`PreToolUse`）、Cursor 与 Codex CLI 的亚 3ms 级工具执行防火墙、工作区路径牢笼与 SHA-256 哈希链防篡改审计 Hook —— 零外部依赖单二进制 Go CLI。**
 
 ## 核心特性
@@ -14,6 +22,21 @@ go install github.com/zhaizhoux/toolleash/cmd/toolleash@latest
 toolleash demo
 toolleash install --target .claude/settings.json
 ```
+
+---
+
+## 相关零依赖 AI Agent 工程工具矩阵
+
+支持 Homebrew（`brew tap zhaizhoux/tap`）或 Go 一键安装，同属纯 Go 标准库零依赖的 AI 编程助手工具套件：
+
+| 工具 | 解决的核心痛点 | 在线体验 / 安装 |
+| :--- | :--- | :--- |
+| **[`mcpcast`](https://github.com/zhaizhoux/mcpcast)** | 一次编写 MCP 配置 -> 确定性编译同步至 **Claude Code / Cursor / VS Code / Windsurf / Codex TOML** + 7 项安全审计 | [在线 Playground](https://zhaizhoux.github.io/mcpcast/) · `brew install zhaizhoux/tap/mcpcast` |
+| **[`ruleweld`](https://github.com/zhaizhoux/ruleweld)** | 一次编写编码规则 -> 编译至 `CLAUDE.md`、`.cursor/rules/*.mdc`、`AGENTS.md`、Copilot 与 Windsurf + SARIF 2.1.0 CI 门禁 | [在线 Playground](https://zhaizhoux.github.io/ruleweld/) · `brew install zhaizhoux/tap/ruleweld` |
+| **[`mojiguard`](https://github.com/zhaizhoux/mojiguard)** | 拦截大模型工具调用中的 `\uXXXX` 转义泄漏、单半字节中日韩字符漂移、乱码与 BiDi 隐藏字符 | `brew install zhaizhoux/tap/mojiguard` |
+| **[`repoknit`](https://github.com/zhaizhoux/repoknit)** | 基于 `--budget` Token 预算与 BM25 + `git diff` 相关性排序的代码库打包器（5 语言符号骨架 + 自动密钥脱敏） | `brew install zhaizhoux/tap/repoknit` |
+| **[`toolleash`](https://github.com/zhaizhoux/toolleash)** | 亚 3ms AI Agent 工具调用前防火墙、工作区路径沙箱与 SHA-256 防篡改审计日志 | PreToolUse 安全防火墙 |
+| **[`judgeknit`](https://github.com/zhaizhoux/judgeknit)** | LLM-as-a-Judge 评测偏差与校准审计工具（位置翻转、长度偏好、QWK 与离线 SVG 仪表盘） | 零 CDN 仪表盘报告 |
 
 ## 开源协议
 
