@@ -122,3 +122,14 @@ Install via Homebrew (`brew tap zhaizhoux/tap`) or Go — part of a cohesive zer
 ## License
 
 [MIT](LICENSE)
+
+## GitHub Action (CI Audit-Chain Verification)
+
+Verify your SHA-256 hash-chained agent audit log in 3 lines (downloads the prebuilt `v0.2.0` binary with SHA-256 checksum verification):
+
+```yaml
+- uses: zhaizhoux/toolleash@v0.2.0
+  with:
+    mode: verify-log
+    audit-log: .toolleash-audit.jsonl
+```
