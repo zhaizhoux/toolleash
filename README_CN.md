@@ -18,6 +18,10 @@
 - **SHA-256 哈希链防篡改审计日志**：`toolleash verify-log` 秒级校验日志是否被篡改。
 
 ```bash
+# Homebrew (macOS / Linux，无需安装 Go 环境)
+brew install zhaizhoux/tap/toolleash
+
+# 或使用 Go 安装（全平台预编译二进制见 GitHub Releases）
 go install github.com/zhaizhoux/toolleash/cmd/toolleash@latest
 toolleash demo
 toolleash install --target .claude/settings.json
