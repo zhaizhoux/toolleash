@@ -11,6 +11,8 @@
 
 **面向 Claude Code（`PreToolUse`）、Cursor 与 Codex CLI 的亚 3ms 级工具执行防火墙、工作区路径牢笼与 SHA-256 哈希链防篡改审计 Hook —— 零外部依赖单二进制 Go CLI。**
 
+> **[打开零安装浏览器在线演练场 →](https://zhaizhoux.github.io/toolleash/)** — 100% 本地前端实时测试全部 18 条规则（`TL001`–`TL018`）、工作区路径牢笼（`TL-JAIL`）与 SHA-256 哈希链防篡改告警，无需安装或上传数据。
+
 ## 核心特性
 
 - **原生兼容 Claude Code Hook 协议**：直接读取 stdin JSON 并输出标准 `hookSpecificOutput`（`allow` / `ask` / `deny`）。
