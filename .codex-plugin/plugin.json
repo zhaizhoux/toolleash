@@ -1,0 +1,29 @@
+{
+  "name": "toolleash",
+  "version": "0.2.1",
+  "description": "Sub-3ms PreToolUse execution firewall (18 zero-config rules TL001-TL018), workspace path jail, and tamper-evident SHA-256 audit log.",
+  "author": {
+    "name": "zhaizhoux",
+    "url": "https://github.com/zhaizhoux"
+  },
+  "homepage": "https://zhaizhoux.github.io/toolleash/",
+  "repository": "https://github.com/zhaizhoux/toolleash",
+  "license": "MIT",
+  "keywords": [
+    "firewall",
+    "security",
+    "hooks",
+    "audit-log",
+    "claude-code",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "toolleash",
+    "shortDescription": "Sub-3ms PreToolUse execution firewall (18 zero-config rules TL001-TL018), workspace path jail, and tamper-evident SHA-256 audit log.",
+    "longDescription": "toolleash guards Claude Code, Cursor, and Codex CLI tool calls against destructive shell commands, force pushes, database drops, cloud teardown, SSH/secret exfiltration, and workspace path escapes while writing a SHA-256 hash-chained audit log.",
+    "developerName": "zhaizhoux",
+    "category": "Development & Workflow"
+  },
+  "hooks": "./hooks/hooks.json"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "toolleash",
+  "version": "0.2.1",
+  "description": "Sub-3ms PreToolUse execution firewall (18 zero-config rules TL001-TL018), workspace path jail, and tamper-evident SHA-256 audit log.",
+  "author": {
+    "name": "zhaizhoux",
+    "url": "https://github.com/zhaizhoux"
+  },
+  "homepage": "https://zhaizhoux.github.io/toolleash/",
+  "repository": "https://github.com/zhaizhoux/toolleash",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "hooks",
+    "firewall",
+    "security",
+    "audit-log"
+  ]
+}

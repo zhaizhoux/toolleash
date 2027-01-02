@@ -1,0 +1,15 @@
+{
+  "name": "toolleash",
+  "owner": {
+    "name": "zhaizhoux",
+    "url": "https://github.com/zhaizhoux"
+  },
+  "description": "Sub-3ms PreToolUse execution firewall (18 zero-config rules TL001-TL018), workspace path jail, and tamper-evident SHA-256 audit log.",
+  "plugins": [
+    {
+      "name": "toolleash",
+      "source": "./",
+      "description": "Sub-3ms PreToolUse execution firewall (18 zero-config rules TL001-TL018), workspace path jail, and tamper-evident SHA-256 audit log."
+    }
+  ]
+}
