@@ -886,7 +886,7 @@
               matcher: "Bash|Edit|Write|MultiEdit",
               hooks: [{
                 type: "command",
-                command: "toolleash hook --config toolleash.json --audit .toolleash/audit.jsonl"
+                command: "toolleash hook --config toolleash.json --audit-log .toolleash-audit.jsonl"
               }]
             }]
           }
@@ -896,11 +896,11 @@
           "# Install zero-dependency Go binary (< 3ms startup)",
           "brew install zhaizhoux/tap/toolleash",
           "",
-          "# Initialize workspace policy + Claude Code PreToolUse hook",
-          "toolleash init --agent claude",
+          "# Initialize Claude Code PreToolUse hook into .claude/settings.json",
+          "toolleash install --target .claude/settings.json --audit-log .toolleash-audit.jsonl",
           "",
           "# Verify tamper-evident SHA-256 audit log chain in CI",
-          "toolleash verify --audit .toolleash/audit.jsonl"
+          "toolleash verify-log .toolleash-audit.jsonl"
         ].join("\n");
       }
     }
