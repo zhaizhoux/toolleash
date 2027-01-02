@@ -1,0 +1,80 @@
+name: "toolleash — Pre-Tool Firewall & SHA-256 Audit Log Verifier"
+description: "Verify tamper-evident SHA-256 hash-chained AI coding agent audit logs or run a 10-attack PreToolUse firewall self-check in CI."
+author: "zhaizhoux"
+branding:
+  icon: "shield"
+  color: "purple"
+
+inputs:
+  mode:
+    description: "Execution mode: 'verify-log' (default), 'demo', or 'list-rules'"
+    required: false
+    default: "verify-log"
+  audit-log:
+    description: "Path to the SHA-256 hash-chained JSONL audit log for verify-log mode"
+    required: false
+    default: ".toolleash-audit.jsonl"
+  version:
+    description: "toolleash release tag to download (e.g. v0.2.0)"
+    required: false
+    default: "v0.2.0"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Download, verify SHA-256, and run toolleash
+      shell: bash
+      env:
+        TL_VERSION: ${{ inputs.version }}
+        TL_MODE: ${{ inputs.mode }}
+        TL_AUDIT_LOG: ${{ inputs.audit-log }}
+      run: |
+        set -euo pipefail
+        OS="linux"
+        case "${RUNNER_OS:-Linux}" in
+          macOS) OS="darwin" ;;
+          Linux) OS="linux" ;;
+          *) echo "::error::Unsupported runner OS for composite action: ${RUNNER_OS}"; exit 1 ;;
+        esac
+        ARCH="amd64"
+        case "${RUNNER_ARCH:-X64}" in
+          ARM64) ARCH="arm64" ;;
+          X64) ARCH="amd64" ;;
+          *) echo "::error::Unsupported runner ARCH: ${RUNNER_ARCH}"; exit 1 ;;
+        esac
+
+        TMPDIR="$(mktemp -d)"
+        trap 'rm -rf "$TMPDIR"' EXIT
+        ASSET="toolleash_${TL_VERSION}_${OS}_${ARCH}.tar.gz"
+        BASE="https://github.com/zhaizhoux/toolleash/releases/download/${TL_VERSION}"
+
+        curl -fsSL "${BASE}/${ASSET}" -o "${TMPDIR}/${ASSET}"
+        curl -fsSL "${BASE}/checksums.txt" -o "${TMPDIR}/checksums.txt"
+        (cd "$TMPDIR" && grep " ${ASSET}\$" checksums.txt | sha256sum -c -)
+        tar -xzf "${TMPDIR}/${ASSET}" -C "$TMPDIR" toolleash
+        chmod +x "${TMPDIR}/toolleash"
+
+        case "$TL_MODE" in
+          demo)
+            OUT="$("${TMPDIR}/toolleash" demo)"
+            printf '%s\n' "$OUT"
+            {
+              echo "### toolleash Red-Team & SHA-256 Audit Chain Smoke: PASS"
+              echo '```text'
+              printf '%s\n' "$OUT"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            ;;
+          list-rules)
+            "${TMPDIR}/toolleash" list-rules
+            ;;
+          verify-log)
+            OUT="$("${TMPDIR}/toolleash" verify-log "$TL_AUDIT_LOG")"
+            printf '%s\n' "$OUT"
+            echo "### toolleash Audit Chain Verification: \`${OUT}\`" >> "$GITHUB_STEP_SUMMARY"
+            ;;
+          *)
+            echo "::error::Unsupported toolleash mode: ${TL_MODE} (expected verify-log, demo, or list-rules)"
+            exit 2
+            ;;
+        esac
