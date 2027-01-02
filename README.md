@@ -133,3 +133,12 @@ Verify your SHA-256 hash-chained agent audit log in 3 lines (downloads the prebu
     mode: verify-log
     audit-log: .toolleash-audit.jsonl
 ```
+
+## Claude Code Native Plugin
+
+Install `toolleash` directly via the Claude Code plugin marketplace (also ships `.codex-plugin/plugin.json` & `skills/toolleash/SKILL.md` for OpenAI Codex):
+
+```bash
+claude plugin marketplace add zhaizhoux/toolleash
+claude plugin install toolleash@toolleash
+```
