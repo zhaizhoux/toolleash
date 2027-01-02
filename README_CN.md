@@ -54,7 +54,7 @@ MIT License
 3 行 YAML 即可在 CI 中完成 SHA-256 哈希链防篡改验证（自动下载 `v0.2.0` 二进制并做 SHA-256 校验）：
 
 ```yaml
-- uses: zhaizhoux/toolleash@v0.2.0
+- uses: zhaizhoux/toolleash@v1
   with:
     mode: verify-log
     audit-log: .toolleash-audit.jsonl
