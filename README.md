@@ -15,6 +15,8 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](#project-layout)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+> **[Try Live Firewall & SHA-256 Audit Chain Playground in your browser →](https://zhaizhoux.github.io/toolleash/)** — test all 18 rules (`TL001`–`TL018`), workspace path jail (`TL-JAIL`), and tamper-evident SHA-256 audit log verification with zero installation (100% client-side).
+
 ---
 
 ## Why `toolleash`?
